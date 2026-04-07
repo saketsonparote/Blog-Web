@@ -1,63 +1,326 @@
+:root {
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --primary: #0052cc;
+    --primary-strong: #003b99;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
-    padding: 0;
-    background-color: #f4f4f4;
-    color: #333;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+    color: var(--text);
 }
 
-header {
-    background-color: #333;
-    color: white;
-    text-align: center;
-    padding: 1rem;
+img {
+    max-width: 100%;
+    display: block;
 }
 
-nav ul {
-    list-style: none;
-    padding: 0;
+.container {
+    width: min(1160px, 90vw);
+    margin: 0 auto;
 }
 
-nav ul li {
-    display: inline;
-    margin: 0 1rem;
+.site-header {
+    background: #0f172a;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12);
 }
 
-nav a {
-    color: white;
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+.brand {
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: 700;
     text-decoration: none;
 }
 
-nav a:hover {
-    text-decoration: underline;
+.site-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
-main {
-    max-width: 800px;
-    margin: 2rem auto;
-    padding: 1rem;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+.site-nav a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
-article {
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid #eee;
+.site-nav a:hover,
+.site-nav a.active {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
 }
 
-article:last-child {
-    border-bottom: none;
+.hero {
+    padding: 4rem 0 3rem;
+    background: radial-gradient(circle at top left, rgba(0, 82, 204, 0.14), transparent 38%), linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
 }
 
-h1, h2 {
-    color: #333;
+.hero-content {
+    padding: 2rem 0;
 }
 
-footer {
-    text-align: center;
-    padding: 1rem;
-    background-color: #333;
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 4vw, 4rem);
+    line-height: 1.05;
+    max-width: 12ch;
+}
+
+.hero p {
+    max-width: 65ch;
+    color: var(--muted);
+    margin: 1rem 0 1.5rem;
+    font-size: 1.05rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--primary);
     color: white;
+    box-shadow: 0 12px 30px rgba(0, 82, 204, 0.16);
+}
+
+.btn-secondary {
+    background: #f8fafc;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr);
+    gap: 2rem;
+    padding: 2rem 0 4rem;
+}
+
+.posts-list {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.content-page {
+    padding: 3rem 0 4rem;
+}
+
+.page-panel {
+    background: var(--surface);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.05);
+    margin-bottom: 1.5rem;
+}
+
+.content-page h1,
+.content-page h2 {
+    margin-top: 0;
+}
+
+.content-page ul {
+    padding-left: 1.3rem;
+    color: var(--muted);
+    margin: 0;
+}
+
+.content-page li {
+    margin-bottom: 0.75rem;
+}
+
+.contact-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.contact-form label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    font: inherit;
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 180px;
+}
+
+.contact-form button {
+    width: fit-content;
+}
+
+.post-card,
+.sidebar-card {
+    background: var(--surface);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.05);
+}
+
+.post-card.featured {
+    border-color: rgba(0, 82, 204, 0.22);
+}
+
+.post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    color: var(--primary);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+.post-card h2 {
+    margin-top: 0;
+    margin-bottom: 0.9rem;
+    font-size: 1.7rem;
+}
+
+.post-card p {
+    color: var(--muted);
+    margin: 0 0 1.2rem;
+}
+
+.read-more {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.sidebar-card h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.sidebar-card p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+#subscribe-form {
+    display: grid;
+    gap: 0.85rem;
+}
+
+#subscribe-form label {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+#subscribe-form input {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    outline: none;
+    font: inherit;
+}
+
+#subscribe-form button {
+    width: 100%;
+}
+
+.small-text {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.site-footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 1.25rem 0 2rem;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .blog-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .header-inner,
+    .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .site-nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .hero {
+        padding: 3rem 0 2rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
 }

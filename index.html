@@ -3,34 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Blog</title>
+    <title>My Blog | Stories, Ideas, and Inspiration</title>
     <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
 </head>
 <body>
-    <header>
-        <h1>My Blog</h1>
-        <nav>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">About</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html">My Blog</a>
+            <nav class="site-nav">
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main>
-        <article>
-            <h2>Welcome to My Blog</h2>
-            <p>Date: April 7, 2026</p>
-            <p>This is the first post on my blog. Here I share my thoughts on various topics.</p>
-        </article>
-        <article>
-            <h2>Second Post</h2>
-            <p>Date: April 6, 2026</p>
-            <p>Another day, another post. Excited to share more content soon!</p>
-        </article>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <p class="eyebrow">Fresh writing every week</p>
+            <h1>Explore stories, ideas, and practical tips.</h1>
+            <p>Discover new articles about creativity, productivity, and everyday inspiration. Join the conversation and stay updated with the latest posts.</p>
+            <a class="btn btn-primary" href="#latest-posts">Read Latest</a>
+        </div>
+    </section>
+
+    <main class="container blog-layout">
+        <section id="latest-posts" class="posts-list">
+            <article class="post-card featured">
+                <div class="post-meta">
+                    <span>April 7, 2026</span>
+                    <span>Life</span>
+                </div>
+                <h2>Welcome to My Blog</h2>
+                <p>Start your reading journey with my first blog post. I’ll share ideas, project updates, and stories from daily life.</p>
+                <a class="read-more" href="about.html">Continue reading →</a>
+            </article>
+
+            <article class="post-card">
+                <div class="post-meta">
+                    <span>April 6, 2026</span>
+                    <span>Updates</span>
+                </div>
+                <h2>Second Post</h2>
+                <p>Another entry with new thoughts and reflections. Expect more content soon as the blog grows.</p>
+                <a class="read-more" href="contact.html">Learn more →</a>
+            </article>
+
+            <article class="post-card">
+                <div class="post-meta">
+                    <span>April 5, 2026</span>
+                    <span>Design</span>
+                </div>
+                <h2>Design Tips for Better Pages</h2>
+                <p>Build simple blog pages with responsive layouts and strong visual hierarchy to keep readers engaged.</p>
+                <a class="read-more" href="#">Read now →</a>
+            </article>
+        </section>
+
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3>About this blog</h3>
+                <p>Short stories, practical tips, and ideas for everyday creativity. Check the About page to learn more about the author and goals.</p>
+                <a class="btn btn-secondary" href="about.html">Learn more</a>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get updates when new posts go live.</p>
+                <form id="subscribe-form">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    <button class="btn btn-primary" type="submit">Subscribe</button>
+                </form>
+                <p class="small-text">No spam. Unsubscribe anytime.</p>
+            </div>
+        </aside>
     </main>
-    <footer>
-        <p>&copy; 2026 My Blog</p>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year">2026</span> My Blog. Built for sharing ideas.</p>
+        </div>
     </footer>
 </body>
 </html>
